@@ -247,7 +247,7 @@ def render_sources():
     st.markdown(
         """
 **Give Me Some Credit** – Kaggle credit-scoring competition (2011), run with data
-provided by Credit Fusion. It contains roughly 150,000 anonymized borrowers with 10
+provided by Credit Fusion. It contains roughly 150,000 real anonymized borrowers with 10
 fields, and the target is whether a person experienced a 90+ days past-due delinquency
 within two years. About 6.7% of borrowers in the training data did, which is the
 "average borrower" rate used in this app.
@@ -267,11 +267,6 @@ reflect today's borrowers, lending standards or economic conditions.
   Journal of Machine Learning Research, 12, 2825–2830. https://scikit-learn.org
 - **SHAP (SHapley Additive exPlanations)** – Lundberg, S. & Lee, S.-I. (2017).
   *A Unified Approach to Interpreting Model Predictions.* NeurIPS 30.
-- **TreeExplainer** – Lundberg, S. et al. (2020). *From local explanations to global
-  understanding with explainable AI for trees.* Nature Machine Intelligence, 2, 56–67.
-  Documentation: https://shap.readthedocs.io
-- **Shapley values** – Shapley, L. (1953). *A Value for n-Person Games.* The original
-  game-theory idea that SHAP adapts to fairly split a prediction among input features.
 """
     )
 
@@ -279,23 +274,12 @@ reflect today's borrowers, lending standards or economic conditions.
     st.markdown(
         """
 - **Streamlit** – web app framework. https://streamlit.io
-- **Altair** – declarative charting library (the explanation bar chart). https://altair-viz.github.io
+- **Claude** – LLM model used to assist in coding and building the app
 - **pandas** and **NumPy** – data handling and numerical arrays.
 - **joblib** – saving and loading the trained model (`model.joblib`).
 """
     )
 
-    st.subheader("Where the app's own rules come from")
-    st.markdown(
-        """
-- The **risk bands** (under 5% low, 5–15% moderate, over 15% high) and the **input caps**
-  (utilization capped at 200%, debt ratio capped at 5) are design choices made for this
-  educational project, not industry standards.
-- The "Monthly debt payments" and "credit card balance / limit" inputs are a friendlier way
-  of collecting the dataset's `DebtRatio` and `RevolvingUtilizationOfUnsecuredLines`
-  fields; the app converts them before they reach the model.
-"""
-    )
 
 
 # ======================================================================
